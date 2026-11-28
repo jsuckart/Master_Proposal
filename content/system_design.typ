@@ -85,6 +85,10 @@ The server processes changes to an existing presentation task and its presentati
 A tutor can schedule the presentations of several students in one dialog. The server validates all selected students and the shared result once and writes all presentations in one transaction, so that such a batch either succeeds completely or fails as a whole.
 
 == Boundary Conditions
-#TODO[
-  Optional section describing the use cases how to start up the separate components of the system, how to shut them down, and what to do if a component or the system fails.
-]
+The presentation assessment feature runs within the server and client of Artemis and has no components of its own that start or stop separately. Its boundary conditions therefore concern the events in the lifecycle of Artemis and of a course in which the feature takes part @bruegge:2010:ObjectorientedSoftwareEngineering.
+
+When the feature was introduced, its database migrations added the new tables and a course setting that is disabled by default, so that existing courses remained unchanged. The migration that later added the grading methods assigned the score method to all existing presentation tasks, so that existing results kept their meaning. Administrators activate the feature for the whole Artemis instance, and each course enables it separately. Disabling the feature or the course setting hides the feature and rejects its requests, but it keeps all presentation tasks and presentations, so that enabling it again restores the previous state.
+
+Resetting a course deletes all presentations of the course but keeps its presentation tasks, so that instructors can reuse their configuration and rubrics. Deleting a course removes all of its presentation data through the database, as @persistent-data shows. Deleting the account of a student removes all presentations of this student: the feature registers its data with the deletion procedure of Artemis, which counts and deletes these presentations explicitly. The export of personal data contains the presentations of a student across all courses with their date, mode, grading method, result, and remark, and for rubric assessments the rating and comment of every criterion.
+
+If a request fails, for example because of an invalid input or a concurrent change, the server stores nothing, because it validates the request before the write and runs every write in one transaction. The user receives a message and can repeat the action, after a concurrent change by reloading the page first.
