@@ -56,9 +56,26 @@ The version of a presentation task detects concurrent changes, as DG3 describes.
 The database removes dependent data itself through its foreign keys, and the compositions in @persistent-data mark these dependencies. Deleting a course deletes its presentation tasks, deleting a presentation task deletes its presentations and its rubric, and deleting a presentation deletes its ratings. The server therefore deletes only the presentation task or the presentation itself and leaves the dependent rows to the database. Deleting an exercise removes only the link, so that the presentation task remains in the course as a standalone presentation task.
 
 == Access Control
-#TODO[
-  Optional section describing the access control and security issues based on the quality attributes and constraints. It also de- scribes the implementation of the access matrix based on capabilities or access control lists, the selection of authentication mechanisms and the use of en- cryption algorithms.
-]
+The presentation assessment feature reuses the course roles of Artemis instead of defining roles of its own. A course distinguishes students, tutors, editors, and instructors, and each role includes the permissions of the roles before it. @access-matrix shows the access matrix of the feature, which lists the operations that each role may perform on presentation tasks and presentations @bruegge:2010:ObjectorientedSoftwareEngineering.
+
+#figure(
+  table(
+    columns: 5,
+    align: (left, center, center, center, center),
+    table.header([*Operation*], [*Student*], [*Tutor*], [*Editor*], [*Instructor*]),
+    [View presentation tasks and rubrics], [–], [✓], [✓], [✓],
+    [Create and edit presentation tasks], [–], [–], [✓], [✓],
+    [Delete presentation tasks], [–], [–], [–], [✓],
+    [View the overview and statistics], [–], [✓], [✓], [✓],
+    [Schedule and assess presentations], [–], [✓], [✓], [✓],
+    [Delete presentations], [–], [–], [✓], [✓],
+  ),
+  caption: [Access matrix of the presentation assessment feature],
+) <access-matrix>
+
+Every endpoint of the server declares the minimum course role it requires, and the server checks this role before the endpoint executes. The server also checks on every request that the course enables presentation assessments and that the requested presentation task and presentation belong to the course of the request. A tutor of one course therefore cannot read or change presentations of another course, even with a valid identifier. Administrators activate the feature for the whole Artemis instance.
+
+The matrix refines the roles of the quality attribute on access. Artemis divides the configuration of a course between editors and instructors: editors create and edit presentation tasks, and only instructors delete them.
 
 == Global Software Control
 #TODO[
