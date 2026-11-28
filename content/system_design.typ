@@ -15,7 +15,7 @@ The design goals follow the quality attributes and constraints of Chapter 4 @bru
 
 *DG2: Guide and validate every input.* The client guides instructors step by step through the configuration of a presentation task, shows only the fields that the selected grading method requires, and validates inputs immediately. The server repeats every validation, such as the sum of the criterion weights or the maximum points, because requests can also reach the server without the client.
 
-*DG3: Keep results consistent.* Results never contradict the configuration of their presentation task. The grading method stays fixed after creation, the maximum points cannot fall below an existing result, and once an assessor has assessed a presentation with the rubric, instructors can change only the texts and weights of the rubric. If the weights change, the server recalculates all rubric scores. Each presentation task also carries a version number, which every change to the presentation task or its presentations increments. The server rejects a change if another change has modified the presentation task while the server validated it. This goal takes priority over flexibility, because instructors cannot restructure a rubric in use.
+*DG3: Keep results consistent.* Results never contradict the configuration of their presentation task. The grading method stays fixed after creation, the maximum points cannot fall below an existing result, and once an assessor has assessed a presentation with the rubric, instructors can change only the texts and weights of the rubric. If the weights change, the server recalculates all rubric scores. Each presentation task also carries a version number, which every change to an existing presentation task or its presentations, except its deletion, increments. The server rejects a change if another change has modified the presentation task while the server validated it. This goal takes priority over flexibility, because instructors cannot restructure a rubric in use.
 
 *DG4: Restrict actions to roles.* Every endpoint of the server checks the course role of the user before it executes an action. Section 5.5 describes the permissions of each role.
 
@@ -78,9 +78,11 @@ Every endpoint of the server declares the minimum course role it requires, and t
 The matrix refines the roles of the quality attribute on access. Artemis divides the configuration of a course between editors and instructors: editors create and edit presentation tasks, and only instructors delete them.
 
 == Global Software Control
-#TODO[
-  Optional section describing the control flow of the system, in particular, whether a monolithic, event-driven control flow or concurrent processes have been selected, how requests are initiated and specific synchronization issues
-]
+The presentation assessment feature follows the request-driven control flow of Artemis. The client reacts to the actions of a user and sends a request to the server, which processes it and returns the result. Every change to a presentation task or a presentation therefore starts with an action of an instructor or tutor, and no background process of the feature changes presentation data on its own.
+
+The server processes changes to an existing presentation task and its presentations in two steps. It first reads the presentation task with its version and validates the request. For an assessment, it also calculates the result, for example the score of a rubric assessment. It then writes all changes in one short transaction, which stores them only if the presentation task still has the version that the server read, and increments the version. If another request has changed the presentation task in the meantime, the transaction stores nothing, and the user receives the request to reload the page. Validation and calculation thus run outside the transaction, so that concurrent requests occupy the database only for the short write. Deleting a presentation task skips the version check, because it removes the presentation task with all of its data.
+
+A tutor can schedule the presentations of several students in one dialog. The server validates all selected students and the shared result once and writes all presentations in one transaction, so that such a batch either succeeds completely or fails as a whole.
 
 == Boundary Conditions
 #TODO[
