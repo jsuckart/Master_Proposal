@@ -182,6 +182,11 @@
     }
   ]
 
+  // List of abbreviations.
+  pagebreak()
+  heading(numbering: none)[List of Abbreviations]
+  include("/content/abbreviations.typ")
+
   // Appendix.
   pagebreak()
   heading(numbering: none)[Appendix A: Supplementary Material]
