@@ -152,7 +152,7 @@ Students submit material for their presentations, such as slides, and view the r
 
 ]
 
-@analysis-object-model shows the analysis object model of the presentation assessment feature. It describes the concepts of the application domain, their attributes, and the operations that the use cases require @bruegge:2010:ObjectorientedSoftwareEngineering. Course, exercise, and user are existing concepts of the learning platform, and the model shows only the attributes and operations that the presentation assessment feature adds to them.
+@analysis-object-model shows the analysis object model of the presentation assessment feature. It describes the concepts of the application domain, their attributes, and the operations that the use cases require @bruegge:2010:ObjectorientedSoftwareEngineering. Course, exercise, and user are existing concepts of the learning platform, and the model shows only the attributes and operations that the presentation assessment feature adds to them. The colors distinguish new concepts from the existing concept that the feature extends, the course, and from existing concepts that remain unchanged.
 
 #figure(
   analysis-object-model,
