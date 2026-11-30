@@ -24,9 +24,9 @@
     edge-stroke: 0.6pt + line-color,
     mark-scale: 70%,
     {
-      // Empty border columns, so that the lane borders at -0.5 and 5.5 lie in the middle of a gap
+      // Empty border columns, so that the outer lane borders lie in the middle of a gap
       node((-1, 0), none, stroke: none)
-      node((6, 0), none, stroke: none)
+      node((6.6, 0), none, stroke: none)
 
       // Instructor (columns 0-2)
       start((1, 0), <s>)
@@ -39,18 +39,20 @@
 
       // Tutor (column 3)
       act((3, 6), [Schedule \ presentation], <schedule>)
-      act((3, 9), [Assess \ presentation], <assess>)
-      diamond((3, 10), <d2>)
+      act((3, 11), [Assess \ presentation], <assess>)
+      diamond((3, 12), <d2>)
 
       // System (column 4)
-      act((4, 11), [Calculate \ rubric score], <calc>)
+      act((4, 13), [Calculate \ rubric score], <calc>)
 
       // Student (column 5)
-      act((5, 7), [Submit presentation \ material], <submit>, fill: open)
-      act((5, 8), [Deliver \ presentation], <deliver>)
-      diamond((5, 12), <m2>)
-      act((5, 13), [View result \ and feedback], <view>, fill: open)
-      stop((5, 14), <e>)
+      diamond((5, 7), <d3>)
+      act((5, 8), [Submit presentation \ material], <submit>, fill: open)
+      diamond((5, 9), <m3>)
+      act((5, 10), [Deliver \ presentation], <deliver>)
+      diamond((5, 14), <m2>)
+      act((5, 15), [View result \ and feedback], <view>, fill: open)
+      stop((5, 16), <e>)
 
       flow(<s>, <details>)
       flow(<details>, <method>)
@@ -61,23 +63,26 @@
       flow(<points>, (0, 5), <m1>)
       flow(<rubric>, (2, 5), <m1>)
       flow(<m1>, (1, 6), <schedule>)
-      flow(<schedule>, (3, 7), <submit>)
-      flow(<submit>, <deliver>)
-      flow(<deliver>, (3, 8), <assess>)
+      flow(<schedule>, (3, 7), <d3>)
+      flow(<d3>, <submit>, label: guard[\[material\]], label-side: left)
+      flow(<d3>, (5.62, 7), (5.62, 9), <m3>, label: guard[\[no material\]], label-pos: 0.17, label-side: left)
+      flow(<submit>, <m3>)
+      flow(<m3>, <deliver>)
+      flow(<deliver>, (3, 10), <assess>)
       flow(<assess>, <d2>)
-      flow(<d2>, (4, 10), <calc>, label: guard[\[rubric\]], label-pos: 0.2, label-side: left)
-      flow(<d2>, (3, 12), <m2>, label: guard[\[pass/fail, score\]], label-pos: 0.4, label-side: left)
-      flow(<calc>, (5, 11), <m2>)
+      flow(<d2>, (4, 12), <calc>, label: guard[\[rubric\]], label-pos: 0.2, label-side: left)
+      flow(<d2>, (3, 14), <m2>, label: guard[\[pass/fail, score\]], label-pos: 0.4, label-side: left)
+      flow(<calc>, (5, 13), <m2>)
       flow(<m2>, <view>)
       flow(<view>, <e>)
 
       // Swimlanes
-      let lane(a, b, title) = node(enclose: ((a - 0.5, -1.3), (b + 0.5, 14.6)), stroke: 0.6pt, snap: false,
+      let lane(a, b, title, right: 0.5) = node(enclose: ((a - 0.5, -1.3), (b + right, 16.6)), stroke: 0.6pt, snap: false,
         inset: 0pt, align(top + center, move(dy: 4pt, strong(title))))
       lane(0, 2, [Instructor])
       lane(3, 3, [Tutor])
       lane(4, 4, [System])
-      lane(5, 5, [Student])
+      lane(5, 5, [Student], right: 1.1)
     },
   )
 }
