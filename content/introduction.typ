@@ -1,6 +1,6 @@
 #import "/utils/todo.typ": TODO
 
-= Introduction
+= Introduction <introduction>
 Over recent years, digital learning platforms have become important tools for supporting teaching, learning, and assessment in higher education. They provide access to learning materials, structure learning activities, and can support student engagement and learning processes @bond:2020:MappingResearchStudent.
 
 The research group for Applied Education Technologies at the Technical University of Munich develops Artemis, an interactive learning platform. Artemis supports automated and manual assessment workflows for different exercise types and provides immediate feedback in programming education. Instructors use it to manage courses, exercises, exams, submissions, and grading processes @krusche:2018:ArTEMiSAutomaticAssessment.
@@ -17,7 +17,7 @@ Well-defined and transparent assessment criteria support both the quality of ass
 
 For Artemis, the presentation assessment feature extends the existing assessment model and supports teaching scenarios beyond the existing exercise types. In the long term, a generic concept for presentation assessment could provide a basis for future assessment formats, such as other live, oral, or performance-based assessments.
 
-== Objectives
+== Objectives <objectives>
 This thesis develops a presentation assessment feature for Artemis and explores its use in practice. The feature covers the workflow that instructors currently manage outside the platform, from the configuration of a presentation task to the communication of its result. Four objectives structure the thesis:
 
 + Design Configurable Presentation Tasks
@@ -38,4 +38,4 @@ This thesis develops a presentation assessment feature for Artemis and explores 
 - *RQ3:* Which usability issues, workflow limitations, and opportunities for improvement do tutors encounter when using the presentation assessment workflow in practice?
 
 == Outline
-The thesis consists of seven chapters. Chapter 2 introduces the background of the thesis: Artemis, the assessment of oral presentations, rubrics and grading methods, and the concepts of usability and perceived usefulness. Chapter 3 discusses related work on rubric-based assessment in learning management systems, tools and studies on presentation assessment, and existing assessment workflows in Artemis. Chapter 4 specifies the requirements of the presentation assessment feature and models its application domain. Chapter 5 describes the architecture of the feature, from its design goals to the subsystem decomposition and the persistent data management. Chapter 6 presents the case study with tutors and answers the research questions. Chapter 7 summarizes the status of the objectives, draws conclusions, and outlines future work.
+The thesis consists of seven chapters. @background introduces the background of the thesis: Artemis, the assessment of oral presentations, rubrics and grading methods, and the concepts of usability and perceived usefulness. @related-work discusses related work on rubric-based assessment in learning management systems, tools and studies on presentation assessment, and existing assessment workflows in Artemis. @requirements specifies the requirements of the presentation assessment feature and models its application domain. @architecture describes the architecture of the feature, from its design goals to the subsystem decomposition and the persistent data management. @case-study presents the case study with tutors and answers the research questions. @summary summarizes the status of the objectives, draws conclusions, and outlines future work.

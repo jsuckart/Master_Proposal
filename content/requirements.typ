@@ -4,7 +4,7 @@
 #import "/figures/analysis_object_model.typ": analysis-object-model
 #import "/figures/activity_diagram.typ": activity-diagram
 
-= Requirements
+= Requirements <requirements>
 
 This chapter specifies the requirements of the presentation assessment feature from the perspective of the application domain. It follows the requirements analysis approach by Bruegge and Dutoit and describes the system independently of implementation technologies @bruegge:2010:ObjectorientedSoftwareEngineering. The chapter first outlines the purpose, scope, and objectives of the system. It then specifies functional requirements, quality attributes, and constraints, and finally refines them through scenarios, a use case model, an analysis object model, a dynamic model, and user interface mockups.
 
@@ -163,6 +163,10 @@ A presentation task belongs to one course and optionally refers to one exercise.
 A presentation is the delivery of a presentation task by one student. It holds the date, the language, the mode, and either the location or the meeting link. Depending on the grading method, the result is a pass/fail decision, a number of points, or a rubric score, and the remark holds the written feedback. For a rubric, the presentation holds one rating per criterion, which selects a rating level and can carry a comment. Each presentation refers to the user who assessed it and, if another user changed the result afterwards, to this user as well.
 
 The operations correspond to the use cases of @use-case-diagram. The operation update() changes a presentation task, including its rubric: before the first assessment, an instructor can replace the rubric completely, and afterwards only the texts and weights of its criteria. After a change of the weights, recalculateScores() updates the rubric scores of all assessed presentations. The operation grade() records the ratings of a presentation and uses calculateScore() to derive the rubric score from the weights of the criteria and the selected rating levels. The operation getStatistics() of the course provides the overview of all presentations and their assessment status. In the implementation, services instead of the domain objects provide these operations, as @architecture describes.
+
+Each criterion contributes its weight in proportion to the selected rating level. For a rubric with $m$ criteria, let $w_i$ be the weight of criterion $i$ in percent, $n_i$ the number of its rating levels, and $l_i$ the selected rating level, numbered from $0$ for the lowest to $n_i - 1$ for the highest. The rubric score $s$ in percent is
+$ s = sum_(i=1)^m w_i dot l_i / (n_i - 1), quad "where" sum_(i=1)^m w_i = 100. $
+The lowest rating level thus contributes nothing and the highest rating level the full weight of a criterion. For example, a rubric with two criteria weighted 60~% and 40~%, with five and three rating levels, yields a score of $60 dot 3/4 + 40 dot 1/2 = 65$~% if the assessor selects the fourth level of the first criterion and the second level of the second criterion. The system rounds only the final score, to the number of decimal places that the course defines.
 
 === Dynamic Model
 

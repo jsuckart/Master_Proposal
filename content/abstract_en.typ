@@ -1,6 +1,7 @@
-Note:
-  1. *paragraph:* What is the motivation of your thesis? Why is it interesting from a scientific point of view? Which main problem do you like to solve?
-  2. *paragraph:* What is the purpose of the document? What is the main content, the main contribution?
-  3. *paragraph:* What is your methodology? How do you proceed?
+#import "/utils/todo.typ": TODO
 
-  
+Many university courses include oral presentations in their coursework or exams. Unlike conventional submissions, students deliver presentations live at a scheduled date, and assessors evaluate them during or right after the delivery. The learning platform Artemis, which supports the assessment of programming, modeling, text, and other exercises, offers no workflow for presentations. Instructors therefore organize presentations and document their results in spreadsheets or other external tools, which separates the assessment from the course and gives students little insight into how assessors evaluated their presentation.
+
+This thesis develops a presentation assessment feature for Artemis that covers the workflow from the configuration of a presentation task to the assessment of each presentation. Instructors create presentation tasks, link them to exercises if needed, and select one of three grading methods: pass/fail, score, or rubric. A rubric consists of weighted criteria with rating levels, from which the system calculates the score. Instructors and tutors schedule the presentation of each student, in person or online, record the result together with written feedback, and monitor the progress of all assessments in an overview of the course.
+
+The thesis analyzes the requirements of the feature, designs its architecture as an extension of Artemis, and implements it within the platform. A case study then explores the use of the workflow in a university course: tutors assess presentations with all three grading methods and report their perceived usability and usefulness in a questionnaire and in semi-structured interviews. #TODO[Add the main results of the case study in one or two sentences.]

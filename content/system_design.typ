@@ -1,7 +1,7 @@
 #import "/utils/todo.typ": TODO
 
 = Architecture <architecture>
-This chapter describes how the presentation assessment feature maps the concepts of the application domain from Chapter 4 to the solution domain. It follows the system design approach by Bruegge and Dutoit @bruegge:2010:ObjectorientedSoftwareEngineering. The chapter first gives an overview of the architecture and derives the design goals from the quality attributes and constraints. It then describes the subsystem decomposition, the persistent data management, the access control, the global software control, and the boundary conditions.
+This chapter describes how the presentation assessment feature maps the concepts of the application domain from @requirements to the solution domain. It follows the system design approach by Bruegge and Dutoit @bruegge:2010:ObjectorientedSoftwareEngineering. The chapter first gives an overview of the architecture and derives the design goals from the quality attributes and constraints. It then describes the subsystem decomposition, the persistent data management, the access control, the global software control, and the boundary conditions.
 
 == Overview
 Artemis follows a client-server architecture: an Angular web client runs in the browser and communicates through a Representational State Transfer (REST) interface with a Spring Boot application server, which stores its data in a relational database. The presentation assessment feature extends this architecture without adding subsystems, hardware, or software components of its own. It extends the existing server, client, and database, so this chapter omits a separate hardware/software mapping.
@@ -9,7 +9,7 @@ Artemis follows a client-server architecture: an Angular web client runs in the 
 On the server, the feature belongs to the assessment module of Artemis, which also contains the existing functionality for results and feedback. On the client, a separate presentation module provides the user interface within the course management. Two settings control the availability of the feature: administrators activate it for the whole Artemis instance, and each course enables it separately.
 
 == Design Goals
-The design goals (DG) follow the quality attributes and constraints of Chapter 4 @bruegge:2010:ObjectorientedSoftwareEngineering. Their order reflects their priority. The thesis targets an intuitive presentation assessment workflow, so the goals that shape the interaction of instructors and tutors with the feature come first: consistency with Artemis and guided input. Consistent results and access control follow, because results document the performance of students and must remain correct and protected. Response time and extensibility come last: the feature needs to work in large courses, but the design of the workflow should not depend on future grading methods.
+The design goals (DG) follow the quality attributes and constraints of @requirements @bruegge:2010:ObjectorientedSoftwareEngineering. Their order reflects their priority. The thesis targets an intuitive presentation assessment workflow, so the goals that shape the interaction of instructors and tutors with the feature come first: consistency with Artemis and guided input. Consistent results and access control follow, because results document the performance of students and must remain correct and protected. Response time and extensibility come last: the feature needs to work in large courses, but the design of the workflow should not depend on future grading methods.
 
 *DG1: Stay consistent with Artemis.* The feature reuses the user interface components, layouts, and terminology of Artemis, so that instructors and tutors who know the platform need no additional training. Its views follow existing patterns of the course management, such as tables with filters and dialogs for creating and editing entries.
 
@@ -17,7 +17,7 @@ The design goals (DG) follow the quality attributes and constraints of Chapter 4
 
 *DG3: Keep results consistent.* Results never contradict the configuration of their presentation task. The grading method stays fixed after creation, the maximum points cannot fall below an existing result, and once an assessor has assessed a presentation with the rubric, instructors can change only the texts and weights of the rubric. If the weights change, the server recalculates all rubric scores. Each presentation task also carries a version number, which every change to an existing presentation task or its presentations, except its deletion, increments. The server rejects a change if another change has modified the presentation task while the server validated it. This goal takes priority over flexibility, because instructors cannot restructure a rubric in use.
 
-*DG4: Restrict actions to roles.* Every endpoint of the server checks the course role of the user before it executes an action. Section 5.5 describes the permissions of each role.
+*DG4: Restrict actions to roles.* Every endpoint of the server checks the course role of the user before it executes an action. @access-control describes the permissions of each role.
 
 *DG5: Respond quickly in large courses.* The server filters, sorts, and pages the overview of all presentations and calculates its statistics in a separate query, so the client never loads all presentations of a course at once. This moves query logic to the server, but it limits the transferred data to at most 100 rows per page, regardless of the course size.
 
@@ -53,7 +53,7 @@ The rubric of a presentation task consists of three entities in separate tables 
 
 The database removes dependent data itself through its foreign keys, and the compositions in @persistent-data mark these dependencies. Deleting a course deletes its presentation tasks, deleting a presentation task deletes its presentations and its rubric, and deleting a presentation deletes its ratings. The server therefore deletes only the presentation task or the presentation itself and leaves the dependent rows to the database. Deleting an exercise removes only the link, so that the presentation task remains in the course as a standalone presentation task.
 
-== Access Control
+== Access Control <access-control>
 The presentation assessment feature reuses the course roles of Artemis instead of defining roles of its own. A course distinguishes students, tutors, editors, and instructors, and each role includes the permissions of the roles before it. @access-matrix shows the access matrix of the feature, which lists the operations that each role may perform on presentation tasks and presentations @bruegge:2010:ObjectorientedSoftwareEngineering.
 
 #figure(
