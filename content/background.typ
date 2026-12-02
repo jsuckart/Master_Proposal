@@ -1,19 +1,21 @@
 #import "/utils/todo.typ": TODO
 
 = Background
-#TODO[
-  Describe each proven technology / concept shortly that is important to understand your thesis. Point out why it is interesting for your thesis. Make sure to incorporate references to important literature here.
-]
+This chapter introduces the concepts on which the presentation assessment feature builds. It first describes Artemis, the learning platform that the feature extends, and the assessment of oral presentations. It then explains rubrics and the grading methods of the feature, and finally the concepts of usability and perceived usefulness, which the case study in Chapter 6 investigates.
 
-== e.g. User Feedback
-#TODO[
-  This section would summarize the concept User Feedback using definitions, historical overviews and pointing out the most important aspects of User Feedback.
-]
+== Artemis
+Artemis is an open-source learning platform that the Technical University of Munich develops for interactive learning in large courses. It started as a system for the automatic assessment of programming exercises: students submit their solutions through version control, a continuous integration server runs test cases, and students receive feedback immediately, so that they can improve their solutions step by step @krusche:2018:ArTEMiSAutomaticAssessment. Today, instructors create programming, modeling, quiz, text, and file upload exercises in Artemis and combine them with the lectures and exams of a course @bernius:2022:MachineLearningBased.
 
-== e.g. Representational State Transfer
-#TODO[
-  This section would summarize the architectural style Representational State Transfer (REST) using definitions, historical overviews and pointing out the most important aspects of the architecture.
-]
+Artemis assesses programming and quiz exercises automatically and supports tutors in the manual assessment of modeling and text exercises with feedback suggestions, which it derives from previous assessments @bernius:2022:MachineLearningBased @krusche:2022:SemiAutomaticAssessmentModeling. Students can complain about a result, and a second reviewer then answers the complaint @krusche:2023:IntroductionProgrammingUsing.
+
+A course in Artemis assigns its members the roles student, tutor, editor, or instructor. The points of the exercises add up to a course score, which a grading key maps to a grade or to bonus points#footnote[https://docs.artemis.tum.de/instructor/assessment-grading/grading (accessed 2026-12-02).]. Every assessment in Artemis refers to a submission, that is, to work that a student hands in before the assessment starts. A presentation lacks such a submission: the student delivers it live, and the assessment takes place during or right after the delivery. The presentation assessment feature therefore reuses the courses, roles, and results of Artemis, but adds its own workflow for scheduling and assessing presentations.
+
+== Assessment of Oral Presentations
+Presenting is a core competence of graduates of higher education and part of their communication competence @vanginkel:2015:SetDesignPrinciples. Oral presentation competence combines the knowledge, skills, and attitudes needed to speak in public, so that cognitive, behavioural, and affective aspects interact. In a synthesis of 52 studies, van Ginkel et al. derive seven design principles for learning environments that develop this competence. Three of them concern assessment: the intensity and timing of feedback, peer assessment, and self-assessment. Feedback on a presentation should be explicit, related to its context, adequately timed, and of suitable intensity @vanginkel:2015:SetDesignPrinciples.
+
+Assessors usually judge a presentation by criteria that cover its content, its structure, the interaction with the audience, and the delivery. Rubrics make these criteria and the expected levels of performance explicit and thereby support feedback and self-assessment. Van Ginkel et al. validated such a rubric, with eleven criteria and a five-point scale, with 38 experts from higher education @vanginkel:2017:AssessingOralPresentation. In the interactive learning method of Krusche and Berrezueta-Guzman, students present their solutions to group and homework exercises in tutor sessions, discuss them with their peers and their tutor, and thereby also train their communication skills @krusche:2023:IntroductionProgrammingUsing.
+
+The assessment of presentations depends on the assessor. De Grez et al. compared assessments of 209 presentations with a rubric of nine criteria: peers and the students themselves rated the presentations higher than teachers, and even the teachers applied six of the nine criteria differently, with one teacher being consistently more lenient @degrez:2012:HowEffectiveAre. The authors explain these differences with tacit, experience-based knowledge, through which assessors implicitly add criteria of their own. Growing course sizes increase this challenge, because they limit the opportunities for feedback @vanginkel:2017:AssessingOralPresentation. Explicit criteria and a documented assessment of each presentation, as the presentation assessment feature provides, address both problems.
 
 == e.g. Scrum
 #TODO[
