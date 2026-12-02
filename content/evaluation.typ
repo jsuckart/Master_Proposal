@@ -25,7 +25,7 @@ The case study uses two instruments: an online questionnaire and a semi-structur
 
 The second part is the System Usability Scale (SUS) for RQ1 @brooke:1996:SUSQuickDirty. Its ten statements alternate between positive and negative wording, and the tutors rate them on a five-point scale from strongly disagree to strongly agree. The answers result in a score between 0 and 100. The SUS is short, freely available, and reliable @brooke:1996:SUSQuickDirty, and published scores allow comparisons: Bangor et al. relate SUS scores to adjective ratings such as good or excellent @bangor:2009:DeterminingWhatIndividual, and Vlachogianni and Tselios report a mean score of 66.25 for learning management systems and similar internet platforms @vlachogianni:2022:PerceivedUsabilityEvaluation.
 
-The third part addresses the perceived usefulness for RQ2. Davis defines perceived usefulness as the degree to which a person believes that using a system would enhance their job performance @davis:1989:PerceivedUsefulnessPerceived. The case study aims to understand the perceived usefulness rather than to predict the acceptance of the feature, so four statements adapt this construct to the assessment of presentations instead of using the original scale. They ask whether the feature made the assessment easier, whether it helped to assess in a structured manner, whether the workflow fits naturally into Artemis, and whether the tutors would prefer the feature for future assessments. The tutors rate them on the same five-point scale. The fourth part consists of three open questions for RQ3: what worked particularly well, which difficulties or confusing parts the tutors encountered, and what they would change or improve.
+The third part addresses the perceived usefulness for RQ2. It builds on perceived usefulness as Section 2.4 defines it @davis:1989:PerceivedUsefulnessPerceived. The case study aims to understand the perceived usefulness rather than to predict the acceptance of the feature, so four statements adapt this construct to the assessment of presentations instead of using the original scale. They ask whether the feature made the assessment easier, whether it helped to assess in a structured manner, whether the workflow fits naturally into Artemis, and whether the tutors would prefer the feature for future assessments. The tutors rate them on the same five-point scale. The fourth part consists of three open questions for RQ3: what worked particularly well, which difficulties or confusing parts the tutors encountered, and what they would change or improve.
 
 *Interview.* The interview is semi-structured: its questions are planned, but the course of the conversation decides their order and allows follow-up questions @runeson:2009:GuidelinesConductingReporting. Ten questions guide the interview. An open first question asks for the overall experience, and an open last question asks for further aspects. Four questions address RQ2 and compare the assessment with the feature to previous practices, including advantages, disadvantages, and the integration into Artemis. Four questions address RQ3 and ask for difficulties, missing functionality, unnecessary effort, and desired changes. Such questions bring up needs and wishes of the users that a questionnaire does not capture @boland:2014:ExpertderivedUserNeeds. The question on unnecessary effort also informs RQ1.
 
@@ -46,20 +46,23 @@ The case study addresses Objective 4 of this thesis. It is exploratory: it does 
 The case study covers the work of tutors: scheduling presentations (Objective 1) and assessing them with the three grading methods (Objective 2).
 
 == Results
+_This section will be written after the supervised session on 16 December 2026._
+
 #TODO[
-  Pending: the supervised session takes place on 16 December 2026; this section is written afterwards.
   Summarize the most interesting results of your evaluation (without interpretation). Additional results can be put into the appendix.
 ]
 
 == Findings
+_This section will be written after the supervised session on 16 December 2026._
+
 #TODO[
-  Pending: the supervised session takes place on 16 December 2026; this section is written afterwards.
   Interpret the results and conclude interesting findings
 ]
 
 == Discussion
+_This section will be written after the supervised session on 16 December 2026._
+
 #TODO[
-  Pending: the supervised session takes place on 16 December 2026; this section is written afterwards.
   Discuss the findings in more detail and also review possible disadvantages that you found
 ]
 
