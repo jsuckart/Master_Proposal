@@ -7,7 +7,7 @@
 #let supervisors = ("Ramona Beinstingel, M.Sc.",)
 #let author = "Josef Suckart"
 #let birthdate = datetime(day: 15, month: 03, year: 2000) // only necessary for registration certificate
-#let startDate = datetime(day: 1, month: 1, year: 2024)
-#let submissionDate = datetime(day: 1, month: 1, year: 2024)
+#let startDate = datetime(day: 29, month: 6, year: 2026)
+#let submissionDate = datetime(day: 7, month: 1, year: 2027)
 #let presentationDate = datetime(day: 1, month: 1, year: 2024)
 #let feedbacklogSubmissionDate = datetime.today()
