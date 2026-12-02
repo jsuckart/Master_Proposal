@@ -31,7 +31,7 @@ This thesis develops a presentation assessment feature for Artemis and explores 
 
 *Objective 3* connects the results to the existing environment of Artemis. Students view the result and the feedback of their presentations within the course, and the results contribute to the grading of the course. Reusing established Artemis workflows and interfaces keeps the feature consistent with the rest of the platform, so that users can transfer what they already know from other parts of Artemis @polson:1986:TestCommonElements. The perceived usability of educational technology matters, because a user-friendly interface lets students and teachers focus on the learning content instead of the system @vlachogianni:2023:PerceivedUsabilityEvaluation.
 
-*Objective 4* explores the use of the presentation assessment workflow in a case study, in which tutors use the feature to assess presentations in a university course. A questionnaire and semi-structured interviews address three research questions:
+*Objective 4* explores the use of the presentation assessment workflow in a case study, in which tutors use the feature to assess presentations in a university course. A questionnaire and semi-structured interviews address three research questions (RQ):
 
 - *RQ1:* How do tutors perceive the usability of the presentation assessment workflow in Artemis when assessing presentations in a course?
 - *RQ2:* How do tutors perceive the usefulness of the presentation assessment workflow and its integration into Artemis compared with their previous assessment practices?
