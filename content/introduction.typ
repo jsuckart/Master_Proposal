@@ -18,12 +18,12 @@ Well-defined and transparent assessment criteria support both the quality of ass
 For Artemis, the presentation assessment feature extends the existing assessment model and supports teaching scenarios beyond the existing exercise types. In the long term, a generic concept for presentation assessment could provide a basis for future assessment formats, such as other live, oral, or performance-based assessments.
 
 == Objectives
-This thesis develops a presentation assessment feature for Artemis and evaluates it in practice. The feature covers the workflow that instructors currently manage outside the platform, from the configuration of a presentation task to the communication of its result. Four objectives structure the thesis:
+This thesis develops a presentation assessment feature for Artemis and explores its use in practice. The feature covers the workflow that instructors currently manage outside the platform, from the configuration of a presentation task to the communication of its result. Four objectives structure the thesis:
 
 + Design Configurable Presentation Tasks
 + Implement a Structured Assessment Workflow
 + Integrate Presentation Results into Artemis
-+ Evaluate the Presentation Assessment Workflow
++ Explore the Use of the Presentation Assessment Workflow
 
 *Objective 1* enables instructors to configure presentation tasks within Artemis. A presentation task either stands alone within a course or is linked to an exercise. Each presentation task uses one of three grading methods: pass/fail, score, or rubric. A rubric consists of weighted criteria, each with a scale of rating levels. Instructors and tutors schedule the presentation of each student individually, online or in person.
 
@@ -31,7 +31,7 @@ This thesis develops a presentation assessment feature for Artemis and evaluates
 
 *Objective 3* connects the results to the existing environment of Artemis. Students view the result and the feedback of their presentations within the course, and the results contribute to the grading of the course. Reusing established Artemis workflows and interfaces keeps the feature consistent with the rest of the platform, so that users can transfer what they already know from other parts of Artemis @polson:1986:TestCommonElements. The perceived usability of educational technology matters, because a user-friendly interface lets students and teachers focus on the learning content instead of the system @vlachogianni:2023:PerceivedUsabilityEvaluation.
 
-*Objective 4* evaluates the presentation assessment workflow in a case study, in which tutors use the feature to assess presentations in a university course. A questionnaire and semi-structured interviews address three research questions:
+*Objective 4* explores the use of the presentation assessment workflow in a case study, in which tutors use the feature to assess presentations in a university course. A questionnaire and semi-structured interviews address three research questions:
 
 - *RQ1:* How do tutors perceive the usability of the presentation assessment workflow in Artemis when assessing presentations in a course?
 - *RQ2:* How do tutors perceive the usefulness of the presentation assessment workflow and its integration into Artemis compared with their previous assessment practices?
