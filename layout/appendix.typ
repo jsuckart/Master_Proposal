@@ -1,1 +1,1 @@
--- Supplementary Material --
+#include "/content/appendix.typ"
