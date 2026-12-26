@@ -69,11 +69,13 @@ The presentation assessment feature reuses the course roles of Artemis instead o
     [View the overview and statistics], [–], [✓], [✓], [✓],
     [Schedule and assess presentations], [–], [✓], [✓], [✓],
     [Delete presentations], [–], [–], [✓], [✓],
+    [Edit or delete presentations assessed by others], [–], [–], [–], [✓],
+    [View own presentations and results], [✓], [✓], [✓], [✓],
   ),
   caption: [Access matrix of the presentation assessment feature],
 ) <access-matrix>
 
-Every endpoint of the server declares the minimum course role it requires, and the server checks this role before the endpoint executes. The server also checks on every request that the course enables presentation assessments and that the requested presentation task and presentation belong to the course of the request. A tutor of one course therefore cannot read or change presentations of another course, even with a valid identifier. Administrators activate the feature for the whole Artemis instance. The matrix refines the roles of the quality attribute on access. Artemis divides the configuration of a course between editors and instructors: editors create and edit presentation tasks, and only instructors delete them.
+Every endpoint of the server declares the minimum course role it requires, and the server checks this role before the endpoint executes. The server also checks on every request that the course enables presentation assessments and that the requested presentation task and presentation belong to the course of the request. A tutor of one course therefore cannot read or change presentations of another course, even with a valid identifier. Existing assessments have an additional protection: tutors and editors can neither edit nor delete a presentation that another person assessed, whereas instructors can. Students access only their own presentations. The matrix refines the roles of the quality attribute on access. Artemis divides the configuration of a course between editors and instructors: editors create and edit presentation tasks, and only instructors delete them.
 
 == Global Software Control
 The presentation assessment feature follows the request-driven control flow of Artemis. The client reacts to the actions of a user and sends a request to the server, which processes it and returns the result. Every change to a presentation task or a presentation therefore starts with an action of an instructor or tutor, and no background process of the feature changes presentation data on its own.

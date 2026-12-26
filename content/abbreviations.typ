@@ -10,6 +10,7 @@
   [QA], [Quality Attribute],
   [REST], [Representational State Transfer],
   [RQ], [Research Question],
+  [SUS], [System Usability Scale],
   [UML], [Unified Modeling Language],
   [URPS], [Usability, Reliability, Performance, Supportability],
 )

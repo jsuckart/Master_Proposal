@@ -26,14 +26,14 @@ Artemis offered no workflow for the assessment of presentations. Instructors and
 
 The thesis makes three contributions. First, it specifies the requirements of a generic workflow for presentation assessment. The workflow does not depend on a specific course or exercise type and supports three grading methods, from a simple pass/fail decision to a rubric with weighted criteria. Second, it designs and implements this workflow as part of Artemis, where tutors already use it in a course. Third, it explores the use of the workflow in a case study with thirteen tutors.
 
-The case study answers the three research questions. Tutors perceive the usability as high, with a mean SUS score of 87.7 (RQ1). They consider the workflow more useful than their previous practices, mainly because it saves effort and keeps the assessment in one place (RQ2). The remaining issues concern the prevention and correction of errors and the communication of results (RQ3). As the case study covers a single course and a small group of tutors, these results do not generalize to other courses.
+The case study answers the three research questions. Tutors perceive the usability as high, with a mean SUS score of 87.7 (RQ1). They consider the workflow more useful than their previous practices, mainly because it saves effort and keeps the assessment in one place (RQ2). The remaining issues concern the prevention and correction of errors and the communication of results (RQ3). The case study covers a single course and a small group of tutors, so these results do not generalize to other courses.
 
 The case study also shows a limit of the feature. It makes the assessment faster and easier, but fewer tutors see an improvement of the assessment itself. A learning platform can structure an assessment, whereas its quality still depends on the criteria that instructors define.
 
 == Future Work
-The next step is to close the open goals. The results of presentations could enter the grading of the course through the existing presentation score of Artemis, so that instructors can combine them with the points of exercises and with the grading key. The submission of material would let students upload their slides, and assessors could open them during the presentation. A team concept would allow one shared result for all members of a team, which assessors can still adapt for individual students.
+The next step is to close the open goals. The result of a presentation could contribute to the course grade automatically. The submission of material would let students upload their slides, and assessors could open them during the presentation. A team concept would allow one shared result for all members of a team, which assessors can still adapt for individual students.
 
-The case study provides further suggestions for improvement. @open-suggestions groups those that remain open into five categories.
+The case study provides further suggestions for improvement. @open-suggestions groups a selection of those that remain open into five categories.
 
 #figure(
   {
@@ -43,27 +43,25 @@ The case study provides further suggestions for improvement. @open-suggestions g
     columns: (1.4fr, 3.5fr, 0.35fr, 0.35fr),
     align: left,
     table.header([*Category*], [*Open suggestions*], [*Q*], [*I*]),
-    [Results and feedback], [Show students the written feedback and notify them about results; separate internal remarks from feedback; generate a feedback message; show the contribution to the course grade], [2], [2],
-    [Overview of presentations], [Filter by tutorial group; show which students still have to present; sort by student name; select the exercise in the dialog], [3], [1],
-    [Scheduling and correction], [Preselect the current date and time; accept meeting links without a protocol; suggest rooms; show the tutorial group in the student search; let tutors delete or move their own entries], [4], [1],
+    [Results and feedback], [Show students the written feedback and notify them about results; separate internal remarks from feedback; show the contribution to the course grade], [2], [2],
+    [Overview of presentations], [Filter by tutor group; show which students still have to present; sort by student name], [3], [0],
+    [Scheduling], [Preselect the current date and time; accept meeting links without a protocol; suggest rooms; show the tutor group in the student search], [2], [1],
     [Assessment dialog], [Start the rating levels with the lowest level; mark missing criteria only when saving; shorten the dialog; enlarge the remark field; add a field for notes; link the problem statement and the submission], [5], [3],
-    [Support for grading], [Provide criteria for the score method; allow tutors to adjust the calculated score], [2], [1],
+    [Support for grading], [Allow tutors to adjust the calculated score], [1], [0],
   )
   },
-  caption: [Open suggestions from the case study by category, with the number of tutors who made at least one of them in the questionnaire (Q, of 13) and in the interviews (I, of 3)],
+  caption: [Selected open suggestions from the case study by category, with the number of tutors who made at least one of them in the questionnaire (Q, of 13) and in the interviews (I, of 3)],
 ) <open-suggestions>
 
 #titled[Results and feedback.] This category matters most for the workflow as a whole, because tutors still send the feedback to their students themselves. The view for students should therefore show the written feedback and the rating levels of a rubric, and a notification could announce a new result. Remarks that are only meant for the course staff would then need a separate field.
 
-#titled[Overview of presentations.] Tutors want to see at a glance who in their tutorial group still has to present. A filter by tutorial group and a list sorted by name would support this.
+#titled[Overview of presentations.] Tutors want to see at a glance who in their tutor group still has to present. A filter by tutor group and a list sorted by name would support this.
 
-#titled[Scheduling and correction.] Some tutors assess a presentation while it takes place, so the dialog could preselect the current date and time. Tutors could also delete their own entries within a short time after the creation. This would let them correct mistakes without an instructor and still protect older assessments.
+#titled[Scheduling.] Some tutors assess a presentation while it takes place, so the dialog could preselect the current date and time.
 
 #titled[Assessment dialog.] Most of these suggestions are small changes to the interface. The order of the rating levels should come first, because tutors mentioned it most often.
 
-#titled[Support for grading.] A short description of what the points mean would help tutors with the score method. An adjustable rubric score needs more consideration, because it gives tutors more freedom but makes the results less comparable.
+#titled[Support for grading.] An adjustable rubric score needs careful consideration, because it gives tutors more freedom but makes the results less comparable.
 
 #blank-line
-Beyond these suggestions, the assessment of presentations could involve more perspectives. The literature recommends peer assessment and self-assessment for the development of presentation competence, and existing tools already let peers rate presentations while they take place. Artemis could let students rate the presentations of their peers with the same rubric and compare these ratings with the assessment of the tutor. Several tutors could also assess the same presentation, and the system could show where their ratings differ, which addresses the dependence of presentation assessments on the assessor. Instructors currently exchange rubric templates as files, and a shared collection within Artemis would make proven rubrics easier to find and reuse.
-
 Further studies could extend the case study. It covers neither the configuration by instructors nor the perspective of students. A study in several courses could include both groups as well as tutors who use the feature for the first time.
