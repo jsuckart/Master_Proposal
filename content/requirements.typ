@@ -183,7 +183,7 @@ The workflow spans three roles, and the order of their activities matters: a tut
 
 === User Interface
 
-This subsection presents the user interface of the presentation assessment feature and the transitions between its views. For the student view, which the presentation assessment feature does not provide yet, @ui-student shows a mockup.
+This subsection presents the user interface of the presentation assessment feature and the transitions between its views. @ui-student shows a mockup of the complete student view, of which the feature currently provides the list of presentations with their results.
 
 #figure(
   image("/figures/screenshots/overview.png", width: 100%),
