@@ -158,7 +158,7 @@ This section relates the findings to the literature, discusses possible disadvan
 
 #titled[Possible disadvantages.] The structure of the feature also has a cost. The system calculates the score of a rubric from the selected rating levels, and tutors cannot adjust it if it does not match their overall impression.
 
-#titled[Development after the case study.] The development of the feature continued after the session, and the author has implemented solutions for three of the reported issues. Tutors can edit only the presentations that they assess themselves, the dialog shows the title of the presentation task, and students see their presentations with the results in Artemis.
+#titled[Development after the case study.] The development of the feature continued after the session, and the author has implemented solutions for three of the reported issues. Tutors can no longer edit presentations that someone else assessed, the dialog shows the title of the presentation task, and students see their presentations with the results in Artemis.
 
 Two of the frequently reported issues remain. Tutors still cannot delete presentations. This restriction is deliberate, because the feature follows the access rights of Artemis: for exercises, only instructors delete assessments. The title in the dialog instead addresses a cause of wrong entries. The rating levels of a rubric still start with the highest level. Tutors and interviewees expected the opposite order, so a future version should start with the lowest level.
 
